@@ -151,16 +151,16 @@ def run_ingestion_pipeline():
         Content Snippet: {raw_summary}
 
         CRITICAL INSTRUCTIONS:
-        - You MUST use exact snake_case JSON keys matching the schema: 'title', 'summary', 'mapped_subject', 'syllabus_gap', 'placement_relevance', 'key_takeaways', 'core_technology', 'tech_overview'.
-        - 'key_takeaways' MUST be a JSON array of strings.
-        - Provide detailed, plain-English sentences for 'syllabus_gap' and 'placement_relevance'.
-        - 'core_technology' MUST be the specific tool or granular concept (e.g., 'Docker', 'GraphQL', 'Redux', 'Kubernetes').
-        - 'tech_overview' MUST be a 3-sentence foundational primer explaining that specific technology from scratch.
+- You MUST use exact snake_case JSON keys matching the schema: 'title', 'summary', 'mapped_subject', 'syllabus_gap', 'placement_relevance', 'key_takeaways', 'core_technology', 'tech_overview'.
+- 'key_takeaways' MUST be a JSON array of strings.
+- Provide detailed, plain-English sentences for 'syllabus_gap' and 'placement_relevance'.
+- 'core_technology' MUST be the specific tool or granular concept (e.g., 'Docker', 'GraphQL', 'Redux', 'Kubernetes').
+- 'tech_overview' MUST be a 3-sentence foundational primer explaining that specific technology from scratch.
         """
 
         try:
             chat_completion = groq_client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="llama-3.1-8b-instant",
                 messages=[
                     {"role": "system", "content": "You are an expert EdTech assistant. Output strictly valid JSON matching the requested schema keys exactly."},
                     {"role": "user", "content": prompt}
@@ -305,7 +305,7 @@ def ask_doubt():
             context_str = f" The student is currently studying today's tech drop: '{latest['core_technology']}'."
 
         completion = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="llama-3.1-8b-instant",
             messages=[
                 {
                     "role": "system",

@@ -160,12 +160,12 @@ def run_ingestion_pipeline():
 
         try:
             chat_completion = groq_client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="openai/gpt-oss-20b",
                 messages=[
                     {"role": "system", "content": "You are an expert EdTech assistant. Output strictly valid JSON matching the requested schema keys exactly."},
                     {"role": "user", "content": prompt}
                 ],
-                response_format={"type": "json_object", "schema": NewsCardOutput.model_json_schema()}
+                response_format={"type": "json_object"}
             )
 
             result = NewsCardOutput.model_validate_json(chat_completion.choices[0].message.content)
@@ -305,7 +305,7 @@ def ask_doubt():
             context_str = f" The student is currently studying today's tech drop: '{latest['core_technology']}'."
 
         completion = groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {
                     "role": "system",
